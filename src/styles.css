@@ -1,0 +1,356 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  font-family: 'DM Sans', sans-serif;
+  --green: #17614d;
+  --ink: #18352d;
+  --muted: #63716c;
+  --line: #d8dfd9;
+  --tint: #eef5eb;
+  --warning: #a63c26;
+  color: var(--ink);
+  background: #f5f7f2;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 680;
+}
+h1 {
+  font-size: clamp(1.8rem, 3.1vw, 2.15rem);
+}
+h2 {
+  font-size: 1.32rem;
+}
+p {
+  line-height: 1.5;
+  color: var(--muted);
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+button,
+[role='option'] {
+  -webkit-tap-highlight-color: transparent;
+}
+svg.lucide {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+[data-focus-visible],
+:focus-visible {
+  outline: 3px solid #528d78;
+  outline-offset: 3px;
+}
+.center {
+  display: grid;
+  min-height: 100svh;
+  align-items: center;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #e4e9e2;
+  border-radius: 22px;
+}
+.welcome {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+.landscape {
+  background: #e6edc9 url('/trail.webp') center 52% / cover;
+  padding: 24px;
+  min-height: clamp(165px, 25svh, 250px);
+}
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 1.18rem;
+  font-weight: 750;
+  color: #124c3b;
+  letter-spacing: -0.045em;
+}
+.landscape p {
+  display: none;
+}
+.setup {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 32px 24px;
+}
+.setup h1 + p {
+  margin: 9px 0 28px;
+  font-size: 0.965rem;
+}
+.profile-form {
+  display: grid;
+  gap: 20px;
+}
+.react-aria-TextField,
+.react-aria-Select {
+  min-width: 0;
+}
+.react-aria-Label {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #cfd8d2;
+  background: white;
+  border-radius: 12px;
+  height: 52px;
+  width: 100%;
+  padding: 0 15px;
+  color: var(--muted);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.control svg {
+  color: #73857c;
+}
+.control input {
+  background: none;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  height: 100%;
+}
+.control input,
+.react-aria-SelectValue {
+  color: var(--ink);
+  flex: 1;
+  text-align: left;
+}
+.control input::placeholder,
+.react-aria-SelectValue[data-placeholder] {
+  color: #697670;
+  opacity: 1;
+}
+.control[data-focus-visible],
+.control:focus-within,
+.control[data-pressed] {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #17614d19;
+}
+[data-invalid] .control {
+  border-color: var(--warning);
+}
+.react-aria-FieldError,
+[role='alert'] {
+  color: var(--warning);
+  font-size: 0.875rem;
+  display: block;
+  margin-top: 6px;
+}
+.options {
+  width: var(--trigger-width);
+  background: white;
+  border: 1px solid var(--line);
+  padding: 5px;
+  box-shadow: 0 8px 24px #1037231c;
+  border-radius: 12px;
+  overflow-y: auto;
+}
+.react-aria-ListBox,
+.react-aria-ListBoxItem {
+  outline: none;
+}
+.react-aria-ListBoxItem {
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.react-aria-ListBoxItem[data-focused] {
+  background: var(--tint);
+  color: var(--green);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pair span {
+  font-size: 0.93rem;
+}
+.primary,
+.secondary {
+  min-height: 52px;
+  font-weight: 620;
+  border-radius: 12px;
+  padding: 12px 20px;
+}
+.primary {
+  background: var(--green);
+  color: #fff;
+  transition: background 0.18s;
+}
+.primary[data-hovered] {
+  background: #104a3b;
+}
+.primary[data-pressed] {
+  background: #0e3f32;
+}
+.secondary {
+  background: var(--tint);
+}
+.profile-form .primary {
+  margin-top: 8px;
+}
+.privacy {
+  font-size: 0.855rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 21px;
+}
+.privacy svg {
+  width: 15px;
+  height: 15px;
+}
+.recovery {
+  display: grid;
+  gap: 24px;
+  width: min(92%, 480px);
+  padding: 32px;
+  margin: auto;
+}
+@media (min-width: 560px) {
+  .center {
+    padding: 32px 20px;
+  }
+  .welcome {
+    max-width: 530px;
+    min-height: auto;
+    margin: auto;
+    border-radius: 28px;
+    box-shadow:
+      0 14px 55px #234d3310,
+      0 2px 6px #234d3308;
+  }
+  .setup {
+    padding: 40px;
+  }
+  .landscape {
+    padding: 30px 40px;
+  }
+}
+@media (min-width: 820px) {
+  .center {
+    padding: 36px;
+  }
+  .welcome {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    max-width: 1010px;
+    min-height: 636px;
+  }
+  .setup {
+    max-width: none;
+    padding: 48px clamp(42px, 5.1vw, 76px);
+  }
+  .landscape {
+    background-position: center bottom;
+    padding: 44px clamp(28px, 3.55vw, 54px);
+  }
+  .landscape p {
+    display: block;
+    font:
+      450 clamp(2.85rem, 4.55vw, 3.8rem)/1.04 Newsreader,
+      serif;
+    color: #174938;
+    letter-spacing: -0.05em;
+    margin-top: 49px;
+  }
+  .landscape em {
+    font-weight: 400;
+  }
+  .profile-form {
+    gap: 22px;
+  }
+  .setup h1 + p {
+    margin-bottom: 34px;
+  }
+  .profile-form .primary {
+    margin-top: 12px;
+    min-height: 54px;
+  }
+}
+@media (max-width: 359px) {
+  .setup,
+  .landscape {
+    padding-inline: 18px;
+  }
+  .pair {
+    gap: 10px;
+  }
+  .control {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+}

@@ -1,0 +1,400 @@
+.dashboard {
+  width: min(100% - 32px, 880px);
+  margin: 0 auto;
+  padding: 14px 0 36px;
+}
+.dashboard header,
+.dialog-head,
+.chart-head,
+.axis,
+.log li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dashboard header {
+  margin: 0 4px 16px;
+  gap: 8px;
+}
+.account {
+  font-weight: 600;
+  gap: 6px;
+  min-height: 44px;
+}
+.account-name {
+  display: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 180px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #deebd8;
+  border-radius: 50%;
+  color: var(--green);
+}
+.dashboard .panel {
+  overflow: hidden;
+}
+.first {
+  max-width: 520px;
+  margin: 5vh auto 0;
+}
+.first-art {
+  height: clamp(135px, 24vh, 205px);
+  background: #e5ecd4 url('/trail.webp') center 60% / cover;
+}
+.first-form {
+  padding: 28px 22px;
+}
+.first-form > p {
+  margin: 8px 0 26px;
+}
+.weight-form .control {
+  height: 64px;
+}
+.weight-form input {
+  font-size: 1.65rem;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.weight-form p {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-block: 14px 24px;
+  font-size: 0.865rem;
+}
+.weight-form p svg {
+  width: 16px;
+}
+.weight-form .primary {
+  width: 100%;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 20px;
+  padding: 24px 20px;
+  position: relative;
+  isolation: isolate;
+  background: #e8efd6;
+}
+.summary::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 22%;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #e8efd6, transparent 76%),
+    url('/trail.webp') center 45% / cover;
+}
+.summary h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.summary p {
+  color: #35564b;
+  font-size: 0.875rem;
+}
+.summary .weight {
+  font:
+    500 3.85rem/1 Newsreader,
+    serif;
+  margin: 14px 0 1px;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+.weight span {
+  font-size: 0.51em;
+  letter-spacing: -0.03em;
+}
+.summary .primary {
+  min-height: 46px;
+}
+.assessment {
+  padding: 20px;
+  font-size: 0.94rem;
+}
+.assessment div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.assessment strong {
+  color: var(--ink);
+  white-space: nowrap;
+  font-weight: 630;
+}
+.assessment p strong {
+  display: inline-block;
+}
+.assessment .note {
+  font-size: 0.83rem;
+  margin-top: 6px;
+}
+.healthy,
+.warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  font-weight: 640;
+}
+.healthy {
+  color: var(--green);
+  background: var(--tint);
+}
+.warning {
+  color: var(--warning);
+  background: #ffede5;
+}
+.chart,
+.log {
+  padding: 22px 20px;
+  margin-top: 16px;
+}
+.chart-head {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.react-aria-ToggleButtonGroup {
+  display: flex;
+  padding: 4px;
+  gap: 3px;
+  background: #f0f3ee;
+  border-radius: 12px;
+}
+.react-aria-ToggleButton {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 550;
+  padding: 6px 12px;
+  color: #50615a;
+}
+.react-aria-ToggleButton[data-selected] {
+  background: white;
+  color: var(--green);
+  box-shadow: 0 1px 4px #1e321e1f;
+}
+.no-entries {
+  padding-block: 40px;
+  text-align: center;
+}
+.reading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.reading strong {
+  color: var(--green);
+  font-size: 1.13rem;
+}
+.plot {
+  height: 146px;
+  position: relative;
+  margin: 26px 8px 18px 44px;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  border: 1.5px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.dot.active {
+  width: 13px;
+  height: 13px;
+  border-width: 2px;
+  box-shadow: 0 0 0 5px #17614d21;
+}
+.gridline {
+  width: 100%;
+  position: absolute;
+  border-bottom: 1px dashed #e0e6de;
+}
+.axis,
+.gridline span,
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.gridline span {
+  position: absolute;
+  left: -44px;
+  transform: translateY(-50%);
+}
+.axis {
+  margin-left: 44px;
+}
+.hint {
+  text-align: center;
+}
+.log ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.log li {
+  gap: 12px;
+  border-top: 1px solid #edf0eb;
+  padding: 8px 0;
+}
+.log li:last-child {
+  padding-bottom: 0;
+}
+.log time {
+  font-size: 0.865rem;
+  color: var(--muted);
+}
+.log strong {
+  white-space: nowrap;
+  font-weight: 620;
+  margin-left: auto;
+}
+.icon {
+  color: var(--muted);
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-right: -10px;
+}
+.icon[data-hovered] {
+  background: var(--tint);
+  color: var(--ink);
+}
+.log .icon svg {
+  width: 17px;
+}
+.text {
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.93rem;
+  margin: 10px auto 0;
+  display: flex;
+  min-height: 44px;
+}
+.text[data-hovered] {
+  text-decoration: underline;
+}
+.danger {
+  color: var(--warning);
+}
+.react-aria-ModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: #0c271e61;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1;
+}
+.react-aria-Modal {
+  width: min(100%, 450px);
+  overflow: auto;
+  max-height: calc(100dvh - 32px);
+  background: white;
+  padding: 22px;
+  border-radius: 22px;
+}
+.react-aria-Dialog {
+  outline: none;
+}
+.dialog-head {
+  margin-bottom: 18px;
+}
+.dialog-head h2 {
+  font-size: 1.55rem;
+}
+.confirm {
+  margin-top: 24px;
+}
+.primary.delete {
+  background: var(--warning);
+}
+.primary.delete[data-hovered] {
+  background: #832b19;
+}
+@media (max-width: 500px) {
+  .react-aria-ToggleButtonGroup {
+    width: 100%;
+  }
+  .summary::before {
+    background-image:
+      linear-gradient(90deg, #e8efd6 1%, #e8efd6da 32%, transparent 76%), url('/trail.webp');
+  }
+}
+@media (min-width: 560px) {
+  .dashboard {
+    padding-block: 32px 50px;
+    width: min(100% - 64px, 880px);
+  }
+  .dashboard header {
+    margin-bottom: 26px;
+  }
+  .account-name {
+    display: inline;
+  }
+  .account {
+    gap: 10px;
+  }
+  .chart,
+  .log {
+    padding: 28px 32px;
+    margin-top: 22px;
+  }
+  .plot {
+    height: 195px;
+  }
+  .summary {
+    padding: 32px 36px;
+  }
+  .summary::before {
+    background-position:
+      center,
+      center 53%;
+  }
+  .summary .weight {
+    font-size: 4.65rem;
+  }
+  .assessment {
+    padding: 24px 36px;
+  }
+  .first-form {
+    padding: 36px 44px 44px;
+  }
+  .react-aria-Modal {
+    padding: 28px 32px;
+  }
+  .log time {
+    font-size: 0.95rem;
+  }
+}
